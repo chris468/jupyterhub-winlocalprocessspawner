@@ -119,12 +119,12 @@ class PopenAsUser(Popen):
                  stdin=None, stdout=None, stderr=None,
                  shell=False, cwd=None, env=None, universal_newlines=False,
                  startupinfo=None, creationflags=0, *, encoding=None,
-                 errors=None, token=None):
+                 errors=None, token=None, close_fds=False):
         """Create new PopenAsUser instance."""
         self._token = token
 
         super().__init__(args, bufsize, executable,
-                         stdin, stdout, stderr, None, False,
+                         stdin, stdout, stderr, None, close_fds,
                          shell, cwd, env, universal_newlines,
                          startupinfo, creationflags, False, False, (),
                          encoding=encoding, errors=errors)
